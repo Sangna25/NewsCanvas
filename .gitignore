@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.vite/
+.DS_Store
+Thumbs.db
+/backend/src/generated/prisma/

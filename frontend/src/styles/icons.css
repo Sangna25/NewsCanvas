@@ -1,0 +1,63 @@
+.actions > a, .story footer button { position: relative; }
+.actions .paint, .particles {
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  pointer-events: none;
+  opacity: 0;
+}
+.particles { display: grid; place-items: center; }
+.particles svg { position: absolute; fill: currentColor; }
+.particles .lucide-sparkle { color: #eda814; }
+.particles svg:nth-child(1) { transform: translate(-16px, -9px) rotate(-25deg); }
+.particles svg:nth-child(2) { transform: translate(-5px, -19px); }
+.particles svg:nth-child(3) { transform: translate(12px, -15px) rotate(20deg); }
+.particles svg:nth-child(4) { transform: translate(17px, 5px); }
+.particles svg:nth-child(5) { transform: translate(-13px, 12px); }
+
+:is(.actions > a, .story button):is(:hover, :focus-visible, .active, [aria-pressed="true"]) .lucide-heart {
+  color: var(--rose);
+}
+:is(.actions > a, .story button):is(:hover, :focus-visible, .active, [aria-pressed="true"]) .lucide-bookmark {
+  color: var(--amber);
+}
+:is(.actions > a.active, .story button[aria-pressed="true"]) :is(.lucide-heart, .lucide-bookmark) {
+  fill: currentColor;
+}
+.actions > a:is(:hover, :focus-visible) .lucide-palette { color: var(--accent); }
+.actions > a:is(:hover, :focus-visible) .paint { opacity: 1; }
+.actions > a:active, .story footer button:active { background: var(--accent-soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .actions .paint { transition: opacity 180ms, transform 250ms; transform: scale(0.65); }
+  .actions > a:is(:hover, :focus-visible) .paint { transform: scale(1); }
+  .actions > a:is(:hover, :focus-visible) .lucide-palette { animation: tilt 440ms; }
+  .actions > a:is(:hover, :focus-visible) .lucide-heart { animation: heartbeat 480ms; }
+  .actions > a:is(:hover, :focus-visible) .lucide-bookmark { animation: bounce 350ms; }
+  .story button[data-effect="add"] > svg { animation: action-pop 520ms ease-out; }
+  .story button[data-effect="add"] > .lucide-bookmark { animation-name: action-snap; }
+  .story button[data-effect="remove"] > svg { animation: action-shrink 400ms ease-out; }
+  .story .particles { animation: burst 500ms ease-out; }
+  .story footer button:active { transform: scale(0.94); }
+}
+@keyframes heartbeat {
+  25%, 65% { transform: scale(1.16); }
+  45% { transform: scale(1); }
+}
+@keyframes burst {
+  0% { opacity: 0; transform: scale(0.45); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@keyframes bounce { 45% { transform: translateY(-3px); } }
+@keyframes action-pop {
+  20% { transform: scale(0.8); }
+  45% { transform: scale(1.32) rotate(-8deg); }
+  72% { transform: scale(0.94) rotate(3deg); }
+}
+@keyframes action-shrink { 35% { transform: scale(0.72); } }
+@keyframes action-snap {
+  35% { transform: translateY(2px) scaleY(0.8); }
+  70% { transform: translateY(-2px) scaleY(1.08); }
+}
+@keyframes tilt { 50% { transform: rotate(-16deg); } }

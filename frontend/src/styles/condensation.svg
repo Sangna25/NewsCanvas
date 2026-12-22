@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <filter id="pane" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".19 .115" numOctaves="3" stitchTiles="stitch" result="grain"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .004" numOctaves="2" stitchTiles="stitch" result="streaks"/>
+    <feComposite in="grain" in2="streaks" operator="arithmetic" k1="1.8" k2=".2"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .7 .2 .1 0 0"/>
+    <feSpecularLighting surfaceScale="4" specularConstant=".8" specularExponent="12" lighting-color="#c1ddff">
+      <feDistantLight azimuth="235" elevation="44"/>
+    </feSpecularLighting>
+  </filter>
+  <path fill="white" filter="url(#pane)" d="M0 0h240v240H0z"/>
+</svg>

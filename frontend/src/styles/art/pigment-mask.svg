@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <filter id="bleed" x="-30%" y="-50%" width="160%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="2" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="30"/>
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <g fill="white" filter="url(#bleed)">
+    <path opacity=".94" d="M37 118c9-29 40-25 62-45s61-25 86-15 57-18 82 8-3 52-35 53-40 23-68 18-35 8-63 12-72 0-64-31Z"/>
+    <path opacity=".46" d="M78 128c16-26 56-9 75-47s56-42 88-32c16 18-9 33-38 48s-36 46-74 51-53-6-51-20Z"/>
+  </g>
+</svg>

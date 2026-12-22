@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="none">
+<defs>
+  <filter id="wet" x="-18%" y="-18%" width="136%" height="136%">
+    <feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="4" seed="19" result="pool"/>
+    <feDisplacementMap in="SourceGraphic" in2="pool" scale="76"/>
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <linearGradient id="tide" x2=".83" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#71c5ce"/><stop offset=".65" stop-color="#cae5e3"/><stop offset="1" stop-color="#fcf9f0"/></linearGradient>
+</defs>
+<rect width="960" height="1000" fill="#faf8f0"/>
+<g filter="url(#wet)">
+  <path fill="url(#tide)" opacity=".78" d="M-80-70H715C693 58 570 38 462 98S290 142 257 240 104 345 79 442 2 427-80 552Z"/>
+  <path fill="#9ccfd0" opacity=".31" d="M-75 35Q108 4 202 48T467 5C420 112 305 60 229 178S61 199-70 323Z"/>
+  <path fill="#d7c8df" opacity=".66" d="M1050-90H802c69 120-80 146-57 237s102 91 57 202 46 130 129 172h119Z"/>
+  <path fill="#b8acd2" opacity=".22" d="M1030 77c-137 17-131 110-108 186s-114 131-55 201 128 23 163 81Z"/>
+  <path fill="#edc2b2" opacity=".58" d="M-80 590c153-145 214 28 365-59s242-37 329 1c-73 67-187 29-264 100S167 687 104 744-15 775-80 811Z"/>
+  <path fill="#f0dcaf" opacity=".42" d="M1050 495c-160-57-245 104-383 92s-159 33-236 69c155 28 213-8 304 32s158-8 315-58Z"/>
+  <path fill="#c1dedb" opacity=".52" d="M1030 732c-104-64-136 92-297 62s-176 113-320 107-214 32-276 169h893Z"/>
+</g>
+<rect width="960" height="1000" filter="url(#paper)" opacity=".055"/>
+</svg>

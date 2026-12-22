@@ -1,0 +1,33 @@
+.site-footer {
+  margin-top: auto;
+  background: var(--glass);
+  backdrop-filter: var(--panel-blur);
+  color: var(--secondary);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), var(--cyan));
+}
+
+.site-footer .container { padding-block: 1.25rem 1rem; }
+
+.site-footer .wordmark {
+  color: var(--heading);
+  font: 800 1.5rem/1.2 var(--headline);
+  letter-spacing: -0.055em;
+  margin-bottom: 0.25rem;
+}
+
+.site-footer small {
+  display: block;
+  max-width: 24rem;
+  margin: 0.75rem auto 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--panel-border);
+  font-size: 0.8125rem;
+}

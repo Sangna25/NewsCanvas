@@ -1,0 +1,116 @@
+.error-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 5vw, 4rem);
+
+  background: var(--bg, #f7f5ef);
+  color: var(--heading, #333b36);
+}
+
+.error-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border, #c5c0b7);
+}
+
+.error-header span:first-child {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.error-header span:last-child,
+.error-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--secondary, #77766e);
+}
+
+.error-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.error-code {
+  font-family: Georgia, serif;
+  font-size: clamp(8rem, 24vw, 18rem);
+  font-weight: 400;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  margin-right: 0.08em;
+}
+
+.error-content h1 {
+  font-family: var(--headline, Georgia, serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  margin: 1rem 0;
+}
+
+.error-content p {
+  max-width: 45ch;
+  line-height: 1.8;
+  color: var(--secondary, #77766e);
+  margin: 0 0 2rem;
+}
+
+.error-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.85rem 1.6rem;
+  background: var(--heading, #333b36);
+  color: var(--bg, #f7f5ef);
+  border-radius: 4px;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.error-link:hover {
+  transform: translateY(-3px);
+  opacity: 0.85;
+}
+
+.error-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.error-footer {
+  border-top: 1px solid var(--border, #c5c0b7);
+  padding-top: 1.2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--secondary, #77766e);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .error-content {
+    animation: error-arrival 0.5s ease-out;
+  }
+}
+
+@keyframes error-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

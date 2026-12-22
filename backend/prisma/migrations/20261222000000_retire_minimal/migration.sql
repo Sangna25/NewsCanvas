@@ -1,0 +1,10 @@
+BEGIN;
+LOCK TABLE "User" IN ACCESS EXCLUSIVE MODE;
+UPDATE "User" SET "theme" = 'Light' WHERE "theme" = 'Minimal';
+ALTER TABLE "User" ALTER COLUMN "theme" DROP DEFAULT;
+ALTER TYPE "Theme" RENAME TO "Theme_old";
+CREATE TYPE "Theme" AS ENUM ('Light','Dark','VintageGazette','Editorial','Midnight','Swipe');
+ALTER TABLE "User" ALTER COLUMN "theme" TYPE "Theme" USING "theme"::text::"Theme";
+ALTER TABLE "User" ALTER COLUMN "theme" SET DEFAULT 'Light';
+DROP TYPE "Theme_old";
+COMMIT;

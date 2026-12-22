@@ -1,0 +1,261 @@
+:root[data-theme="Swipe"] .swipe-home {
+  .sketch-dateline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+  }
+
+  .sketch-dateline h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 400;
+  }
+
+  .sketch-dateline time {
+    color: var(--secondary);
+    font-size: 0.9rem;
+  }
+
+  .sketch-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: clamp(1rem, 2.6vw, 2rem);
+  }
+
+  .sketch-lead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #e2dedf var(--pearl) center/cover;
+  }
+
+  .sketch-lead::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -6%;
+    background: var(--pearl) center/cover;
+    mix-blend-mode: soft-light;
+    opacity: 0.7;
+  }
+
+  .sketch-lead .story {
+    height: 100%;
+    min-height: 21.5rem;
+    padding: clamp(1.3rem, 3.3vw, 2.8rem);
+    background: linear-gradient(100deg, #fffdf4dc, #fffdf491 57%, #fffdf42b);
+    box-shadow: none;
+    border: 0;
+  }
+
+  .sketch-lead h2 {
+    font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+    line-height: 1.25;
+    max-width: 32ch;
+  }
+
+  .sketch-lead p {
+    max-width: 61ch;
+  }
+
+  .sketch-lead footer {
+    border-color: #82959688;
+  }
+
+  .sketch-index {
+    padding: 1rem 0;
+    border-block: 1px solid #b5c4c0;
+    max-height: 25rem;
+    overflow-y: auto;
+  }
+
+  .sketch-index h2 {
+    font-size: 1.25rem;
+    margin: 0 0.6rem 0.75rem;
+  }
+
+  .sketch-index ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .sketch-index li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .sketch-index button {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 0.6rem;
+    color: var(--heading);
+    font: 450 1rem/1.45 var(--headline);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .sketch-index svg {
+    flex: none;
+    opacity: 0;
+  }
+
+  .sketch-index button[aria-pressed="true"] {
+    background: #e4ede7;
+    box-shadow: inset 2px 0 #44746e;
+  }
+
+  .sketch-index button[aria-pressed="true"] svg {
+    opacity: 1;
+  }
+
+  .sketch-index button:hover {
+    background: #edf1eb;
+  }
+
+  .sketch-latest {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .sketch-latest > h2 {
+    font-size: clamp(1.5rem, 2.7vw, 2rem);
+  }
+
+  .swipe-deck {
+    max-width: none;
+  }
+
+  @media (max-width: 44rem) {
+    .sketch-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .sketch-lead .story {
+      min-height: 0;
+    }
+
+    .sketch-index {
+      max-height: 18rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sketch-lead::before {
+      animation: gallery-reflection 20s ease-in-out infinite alternate;
+    }
+
+    .sketch-lead .story {
+      animation: gallery-arrival 0.24s ease-out;
+    }
+  }
+}
+
+@keyframes gallery-arrival {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+}
+
+/* Featured story selection */
+
+:root[data-theme="Swipe"] .swipe-home {
+  .sketch-index ol {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .sketch-index ol::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: var(--row-height, 0);
+    transform: translateY(var(--row-y, 0));
+
+    background:
+      linear-gradient(100deg, #e0ece3cf, #fcf8ef77),
+      var(--wash) center/cover;
+
+    border-inline-start: 2px solid #638b80;
+    pointer-events: none;
+  }
+
+  .sketch-index button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sketch-index ol::before {
+      transition:
+        transform 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+        height 0.32s;
+    }
+
+    .sketch-lead .story {
+      animation: feature-dissolve 0.4s ease-out;
+    }
+  }
+}
+
+@keyframes feature-dissolve {
+  from {
+    opacity: 0.62;
+    background-color: #faf7ef;
+  }
+
+  to {
+    opacity: 1;
+    background-color: transparent;
+  }
+}
+
+/* Cursor watercolor effect */
+
+:root[data-theme="Swipe"] .swipe-home .home-pigment {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root[data-theme="Swipe"] .swipe-home .home-pigment {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+
+    opacity: 0;
+    will-change: transform, opacity;
+
+    background:
+      radial-gradient(circle at 40% 40%, #e8a6bd90, transparent 60%),
+      radial-gradient(circle at 60% 60%, #a5b4e690, transparent 60%),
+      radial-gradient(circle at 55% 35%, #d4c1ed80, transparent 55%);
+
+    transition:
+      transform 140ms ease-out,
+      opacity 1200ms ease-out;
+  }
+
+  :root[data-theme="Swipe"] .swipe-home .home-pigment[data-wet] {
+    opacity: 0.65;
+
+    transition:
+      transform 140ms ease-out,
+      opacity 180ms ease-out;
+  }
+}

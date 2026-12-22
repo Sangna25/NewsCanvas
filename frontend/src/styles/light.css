@@ -1,0 +1,119 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+
+:root {
+  --background:
+    radial-gradient(ellipse at 8% 0%, #e1f2ff, transparent 54%),
+    radial-gradient(ellipse at 96% 36%, #e2f9fa, transparent 48%),
+    linear-gradient(#fff, #f2f8fd);
+  --panel-shadow: 0 3px 14px rgb(15 23 42 / 5%);
+  --panel-border: rgb(148 163 184 / 28%);
+  --panel-blur: blur(8px);
+  --surface: #FFFFFF;
+  --heading: #0F172A;
+  --text: #334155;
+  --secondary: #596270;
+  --accent: #2563EB;
+  --border: #E1E2E4;
+  --accent-soft: #E0F2FE;
+  --cyan: #0891B2;
+  --date: #0E7187;
+  --amber: #D97706;
+  --neutral-hover: #F2F2F3;
+  --rose: #D52756;
+  --glass: rgb(255 255 255 / 80%);
+  --shadow: 0 8px 22px rgb(0 0 0 / 7%), 0 2px 5px rgb(0 0 0 / 3%);
+  --on-accent: #FFFFFF;
+  --nav-glass: var(--glass);
+  --rank: #60738d;
+  --error: #b91c1c;
+  --apply: #243B53;
+  --apply-hover: #3E5871;
+  --disabled: #e3e9ef;
+  --disabled-text: #536579;
+  --choice-tint: 0%;
+  --headline: 'Playfair Display Variable', Georgia, serif;
+  --body: 'Inter Variable', system-ui, sans-serif;
+  --radius: 0.75rem;
+  --page-width: 76rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+}
+
+body:has(.reader) { margin: 0; }
+
+.reader {
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100dvh;
+  font: 400 1rem/1.6 var(--body);
+}
+
+.reader *, .reader { box-sizing: border-box; }
+
+.reader .container {
+  width: min(var(--page-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.reader main { padding-block: clamp(2rem, 5vw, 4rem); }
+
+.reader :is(h1, h2, h3) {
+  color: var(--heading);
+  font-family: var(--headline);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-block: 0 1rem;
+}
+
+.reader h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.reader main > h1, .reader .settings > h1 {
+  font-size: calc(clamp(2.25rem, 5vw, 3.5rem) - 3px);
+}
+.reader :where(.story, .feed-empty, .theme-choice, .account-page section) {
+  background: var(--glass);
+  backdrop-filter: var(--panel-blur);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+}
+.reader h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+
+.reader :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.reader .skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 3;
+  padding: 0.75rem;
+  background: var(--surface);
+  color: var(--accent);
+}
+.reader .skip-link:focus { top: 1rem; }
+
+/* Section titles only. Story headlines retain their own type scale. */
+.reader :is(main, .account-page) > h1 {
+  width: fit-content;
+  max-width: 97%;
+  margin-bottom: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  transform-origin: left center;
+}
+.reader :is(main, .account-page) > h1::after {
+  content: '';
+  display: block;
+  margin-top: 0.3em;
+  width: 1em;
+  height: 4px;
+  background: var(--accent);
+  border-right: 0.36em solid var(--cyan);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reader :is(main, .account-page) > h1 { transition: transform 200ms ease; }
+  .reader :is(main, .account-page) > h1:hover { transform: scale(1.025); }
+}
